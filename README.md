@@ -1,14 +1,16 @@
 # 🎬 CineSuggest — Movie Discovery Platform
 
-A movie discovery web application designed to make exploring movies easier and more enjoyable. CineSuggest brings together a curated movie collection, ratings, release information, and individual movie details through a clean, dark-themed interface.
+A full-stack movie discovery web application designed to make exploring movies easier and more enjoyable. CineSuggest brings together a curated movie collection, ratings, release information, and individual movie details through a clean, dark-themed interface.
+
+Built with **HTML, CSS, JavaScript, Node.js, Express.js, EJS, and MySQL**, the application combines an interactive frontend with server-side functionality and relational database integration.
 
 ## 📌 About the Project
 
-CineSuggest is a full-stack web development project built using HTML, CSS, JavaScript, Node.js, Express.js, and EJS.
+CineSuggest is a full-stack web development project focused on building a dynamic movie discovery experience.
 
-The application focuses on creating an engaging movie discovery experience while exploring both frontend development and backend fundamentals.
+The application uses Express.js to handle server-side routing, EJS for dynamic page rendering, and MySQL to store and retrieve movie information.
 
-It combines a visually appealing interface with server-side functionality, dynamic page rendering, and structured movie data management.
+By integrating a relational database, CineSuggest moves beyond static JavaScript-based movie data towards structured and database-driven content management.
 
 ## ✨ Features
 
@@ -18,8 +20,9 @@ It combines a visually appealing interface with server-side functionality, dynam
 - **Movie Collection** — Displays movie posters in an organized card-based layout.
 - **Movie Ratings** — Shows ratings alongside movie titles.
 - **Release Information** — Displays movie release years.
-- **Movie Details** — Uses dynamic routes and server-side rendering to display movie information.
-- **Modular Movie Data** — Keeps movie information and related operations organized in separate JavaScript modules.
+- **Dynamic Movie Details** — Uses Express.js routes and EJS templates to render individual movie information.
+- **MySQL Database Integration** — Stores movie information in a relational database and retrieves records through database queries.
+- **Modular Backend** — Organizes application logic and database operations into separate JavaScript modules.
 - **Dark Theme** — Provides a consistent dark interface with blue accents.
 - **Interactive UI** — Includes hover effects, transitions, and frontend interactions.
 
@@ -29,21 +32,33 @@ It combines a visually appealing interface with server-side functionality, dynam
 |---|---|
 | HTML5 | Structuring web pages |
 | CSS3 | Styling, layouts, animations, and responsiveness |
-| JavaScript | Frontend interactivity and application logic |
+| JavaScript | Frontend interactivity and backend application logic |
 | Node.js | Server-side JavaScript runtime |
-| Express.js | Backend server and routing |
+| Express.js | Backend server and HTTP routing |
 | EJS | Dynamic server-side page rendering |
+| MySQL | Relational database for storing and retrieving movie data |
+| mysql2 | Node.js to MySQL database connectivity |
 | Font Awesome | Icons |
 | Google Fonts | Typography |
 
 ## ⚙️ Application Architecture
 
-CineSuggest uses a simple client-server architecture.
+CineSuggest follows a client-server architecture with MySQL as its data storage layer.
 
 - **Frontend:** HTML, CSS, and JavaScript handle the user interface and interactions.
-- **Backend:** Node.js and Express.js handle HTTP requests and application routing.
-- **Templating:** EJS dynamically renders pages using data supplied by the server.
-- **Data Management:** Movie information and related operations are organized into separate JavaScript modules.
+- **Backend:** Node.js and Express.js handle HTTP requests, application logic, and routing.
+- **Templating:** EJS dynamically renders pages using data retrieved by the backend.
+- **Database:** MySQL stores structured movie information, including titles, ratings, genres, release years, posters, and other movie details.
+- **Database Connectivity:** The `mysql2` package enables the Express application to execute SQL queries and retrieve movie records.
+
+### Data Flow
+
+1. A user requests a movie page through the browser.
+2. Express.js receives the HTTP request.
+3. The corresponding route executes a MySQL query.
+4. The database returns the requested movie information.
+5. Express passes the retrieved data to the EJS template.
+6. EJS renders the movie information into an HTML page.
 
 ## 🖥️ Project Preview
 
@@ -61,7 +76,7 @@ The interface includes:
 CineSuggest/
 │
 ├── index.js                 # Express server and application routes
-├── movies.js                # Movie data and related operations
+├── Data.js                  # Movie and watchlist data
 ├── package.json             # Project dependencies and scripts
 │
 ├── views/                   # EJS templates
@@ -74,14 +89,18 @@ CineSuggest/
 │   │   └── script.js
 │   └── images/
 │
-└── README.md
+└── ...
 ```
 
-*The structure is illustrative. Adjust it to match the actual folders and filenames in your repository.*
+*The structure is illustrative. Adjust filenames and folders to match the actual repository.*
 
 ## 🚀 Getting Started
 
-Follow these steps to run CineSuggest locally.
+### Prerequisites
+
+- Node.js and npm
+- MySQL Server
+- Git
 
 ### 1. Clone the repository
 
@@ -101,7 +120,19 @@ cd CineSuggest
 npm install
 ```
 
-### 4. Start the application
+### 4. Configure the database
+
+Create a MySQL database:
+
+```sql
+CREATE DATABASE delta_app;
+```
+
+Create the required `movies` table using the schema defined in the project.
+
+Configure your database credentials using environment variables rather than hardcoding them in the application.
+
+### 5. Start the application
 
 ```bash
 node index.js
@@ -118,10 +149,12 @@ This project provides practical experience with:
 - Event handling and frontend interactivity.
 - Node.js and server-side JavaScript.
 - Express.js routing and HTTP request handling.
-- EJS templates and dynamic rendering.
-- Importing and exporting modules using CommonJS.
-- Organizing application data and reusable functions.
-- Understanding client-server communication.
+- EJS templates and dynamic server-side rendering.
+- CommonJS module imports and exports.
+- MySQL database design and SQL queries.
+- Connecting Node.js applications to relational databases.
+- Fetching and managing database records.
+- Understanding client-server communication and data flow.
 
 ## 🔮 Future Improvements
 
@@ -129,10 +162,11 @@ This project provides practical experience with:
 - Implementing a fully functional movie search experience.
 - Adding genre-based filtering and sorting.
 - Expanding movie detail pages with cast, directors, trailers, and descriptions.
-- Implementing a personal watchlist.
-- Adding user authentication.
+- Implementing a persistent personal watchlist.
+- Adding user authentication and account management.
 - Improving mobile responsiveness.
-- Adding loading states and error handling.
+- Adding loading states, validation, and error handling.
+- Optimizing database queries and application performance.
 
 ## 👨‍💻 Author
 

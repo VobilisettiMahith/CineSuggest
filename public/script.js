@@ -90,3 +90,8 @@ NavButtons[2].addEventListener("click",()=>{
     window.location.href = `http://localhost:8080/landingHomePage/watchlist`;
 })
 
+// Handling Empty Watchlist alert using the info from queryParameter
+let qp=new URLSearchParams(window.location.search);
+if(qp.get("emptyWatchList")=="true"){
+    alert("WatchList is Empty!");
+}

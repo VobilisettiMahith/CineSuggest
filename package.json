@@ -21,8 +21,10 @@
   },
   "homepage": "https://github.com/VobilisettiMahith/CineSuggest#readme",
   "dependencies": {
+    "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
